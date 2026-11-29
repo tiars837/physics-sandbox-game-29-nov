@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TumbleYard — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1d2733; font-family: 'Segoe UI', system-ui, sans-serif; color: #22303c; }
+  #wrap { width: 1280px; margin: 0 auto; padding: 10px 0 0; }
+  header { display: flex; align-items: baseline; gap: 12px; padding: 0 4px 8px; }
+  header h1 { color: #ffd94d; font-size: 26px; letter-spacing: 1px; }
+  header h1 span { color: #7ec8f7; }
+  header p { color: #b8c7d4; font-size: 13px; }
+  #toolbar { display: flex; gap: 6px; padding: 8px; background: rgba(255,255,255,0.92); border-radius: 10px 10px 0 0; }
+  #toolbar .tool, #presets .preset {
+    border: 2px solid #d5dde4; background: #fff; border-radius: 8px;
+    padding: 7px 10px; font-size: 13px; font-weight: 600; cursor: pointer; color: #22303c;
+  }
+  #toolbar .tool:hover, #presets .preset:hover { border-color: #e07840; }
+  #toolbar .tool.active { background: #e07840; border-color: #e07840; color: #fff; }
+  #toolbar .tool.action { background: #eef2f5; }
+  #presets { display: flex; gap: 6px; padding: 0 8px 8px; background: rgba(255,255,255,0.92); }
+  #presets .preset { background: #fff7e8; border-color: #e8c88a; }
+  #stage { position: relative; width: 1280px; height: 720px; }
+  #game { display: block; width: 1280px; height: 720px; background: #dff3ff; cursor: crosshair; border-radius: 0 0 10px 10px; }
+  #hud {
+    position: absolute; left: 12px; bottom: 12px; display: flex; gap: 14px;
+    background: rgba(255,255,255,0.92); border-radius: 8px; padding: 8px 14px;
+    font-size: 14px; font-weight: 600;
+  }
+  #hud-status { position: absolute; right: 12px; bottom: 12px; background: rgba(34,48,60,0.85); color: #fff;
+    border-radius: 8px; padding: 8px 14px; font-size: 13px; max-width: 520px; text-align: right; }
+  #title-card {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(20,32,44,0.45); cursor: pointer; border-radius: 0 0 10px 10px;
+  }
+  #title-card .card { background: rgba(255,255,255,0.96); border-radius: 16px; padding: 30px 44px; text-align: center; max-width: 620px; }
+  #title-card h2 { font-size: 44px; color: #e07840; letter-spacing: 1px; }
+  #title-card h2 span { color: #3f8efc; }
+  #title-card p { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+  #title-card .cta { margin-top: 18px; display: inline-block; background: #e07840; color: #fff; font-weight: 700;
+    font-size: 18px; padding: 12px 28px; border-radius: 10px; }
+  #title-card .keys { margin-top: 14px; font-size: 13px; color: #5b6470; }
+  footer { color: #8fa2b0; font-size: 12px; padding: 8px 4px 12px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>TUMBLE<span>YARD</span></h1>
+    <p>Physics sandbox — build it, break it, build it better.</p>
+  </header>
+  <div id="toolbar"></div>
+  <div id="presets"></div>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="hud"><span id="hud-parts">Parts: 0</span><span id="hud-height">Highest: 0.0 m</span></div>
+    <div id="hud-status"></div>
+    <div id="title-card">
+      <div class="card">
+        <h2>TUMBLE<span>YARD</span></h2>
+        <p>Build towers, bridges and cars from crates, balls, planks and wheels —
+        then knock them down with a wrecking ball, flip gravity, and try again.
+        Stack as high as you can: the height ruler on the left keeps score.</p>
+        <span class="cta">Click to play</span>
+        <p class="keys">Tools 1–8 &nbsp;·&nbsp; Space pause &nbsp;·&nbsp; C clear &nbsp;·&nbsp; R reset &nbsp;·&nbsp; G flip gravity &nbsp;·&nbsp; Wheel rotates planks</p>
+      </div>
+    </div>
+  </div>
+  <footer>Vanilla JavaScript, no libraries, no network — every part is simulated live in your browser.</footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
